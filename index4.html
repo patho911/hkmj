@@ -503,7 +503,7 @@ fetch('https://patho911.goatcounter.com/counter/%2Fhkmj%2F.json')
     })
     .then(data => {
         document.getElementById('visitor-counter').textContent =
-            'Total visits: ' + data.count;
+            'Total visits: 1' + data.count;
     })
     .catch(() => {
         document.getElementById('visitor-counter').textContent =
