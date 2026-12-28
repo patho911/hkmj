@@ -510,7 +510,12 @@ calculate = function() {
             window.goatcounter.visit_count({
                 append: '#visitor-counter',
                 path: '/hkmj/',
-                no_branding: true
+                no_branding: true,
+                 style: `
+        #gcvc-views::before {
+            content: "Total visits: ";
+        }
+    `
             });
 
         } else if (attempts >= 100) {
