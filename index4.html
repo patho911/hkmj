@@ -496,35 +496,19 @@ calculate = function() {
 </div>
 
 <script>
-(function() {
-    var attempts = 0;
-
-    var timer = setInterval(function() {
-        attempts++;
-
-        if (window.goatcounter &&
-            typeof window.goatcounter.visit_count === 'function') {
-
-            clearInterval(timer);
-
-            window.goatcounter.visit_count({
-                append: '#visitor-counter',
-                path: '/hkmj/',
-                no_branding: true,
-                 style: `
-        #gcvc-views::before {
-            content: "Total visits: ";
-        }
-    `
-            });
-
-        } else if (attempts >= 100) {
-            clearInterval(timer);
-            document.getElementById('visitor-counter').innerText =
-                'Visitor count unavailable.';
-        }
-    }, 100);
-})();
+fetch('https://patho911.goatcounter.com/counter/%2Fhkmj%2F.json')
+    .then(response => {
+        if (!response.ok) throw new Error('Counter unavailable');
+        return response.json();
+    })
+    .then(data => {
+        document.getElementById('visitor-counter').textContent =
+            'Total visits: ' + data.count;
+    })
+    .catch(() => {
+        document.getElementById('visitor-counter').textContent =
+            'Visitor count unavailable.';
+    });
 </script>
 
 
